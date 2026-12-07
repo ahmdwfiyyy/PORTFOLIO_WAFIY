@@ -1,0 +1,360 @@
+/* Design tokens
+   Paper / ink / steel / rule / cobalt / delivered. One family (Archivo):
+   headings use its expanded width, body text the normal width. */
+:root {
+  --paper: #f5f6f3;
+  --surface: #ffffff;
+  --ink: #0e1a33;
+  --steel: #5a6478;
+  --rule: #d9dde3;
+  --cobalt: #1e4fd8;
+  --on-cobalt: #ffffff;
+  --delivered: #1f8a55;
+  --tile: #f5f6f3;
+  --card: rgba(255, 255, 255, .86);
+  --card-edge: rgba(255, 255, 255, .95);
+  --card-shadow: 0 24px 50px -24px rgba(14, 26, 51, .28);
+  --font: var(--font-archivo), Archivo, system-ui, sans-serif;
+  --wide: "wdth" 125;
+}
+:root[data-theme="dark"] {
+  --paper: #0b1426;
+  --surface: #111c33;
+  --ink: #e9edf3;
+  --steel: #9aa4b5;
+  --rule: #24304a;
+  --cobalt: #8aa8ff;
+  --on-cobalt: #0b1426;
+  --delivered: #4cc38a;
+  --tile: #eef0ec;
+  --card: rgba(17, 28, 51, .86);
+  --card-edge: rgba(255, 255, 255, .08);
+  --card-shadow: 0 24px 50px -24px rgba(0, 0, 0, .6);
+}
+
+* { box-sizing: border-box; min-width: 0 }
+html { scroll-behavior: smooth; scroll-padding-top: 84px }
+body {
+  margin: 0; background: var(--paper); color: var(--ink);
+  font: 17px/1.6 var(--font); -webkit-font-smoothing: antialiased; overflow-x: clip;
+}
+a { color: inherit; text-decoration: none }
+h1, h2, h3 { margin: 0; font-weight: 800; text-wrap: balance }
+h1, h2 { font-variation-settings: var(--wide); letter-spacing: -.02em }
+p { margin: 0 }
+ul { margin: 0 }
+:focus-visible { outline: 2px solid var(--cobalt); outline-offset: 3px; border-radius: 4px }
+svg.i { width: 16px; height: 16px; flex: none }
+.wrap { max-width: 1160px; margin: 0 auto; padding: 0 max(4vw, 20px) }
+
+/* Buttons: one shape everywhere, small radius like a label */
+.button {
+  display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 18px;
+  border: 1px solid var(--rule); border-radius: 6px; background: var(--surface); color: var(--ink);
+  font: 600 15px/1 var(--font);
+  transition: transform .25s cubic-bezier(.2, .7, .2, 1), box-shadow .25s, border-color .2s, background .2s;
+}
+/* Hover (every button): lifts with a soft shadow; an arrow inside nudges up and to the right */
+.button:hover {
+  border-color: var(--ink); transform: translateY(-2px);
+  box-shadow: 0 10px 22px -12px color-mix(in srgb, var(--ink) 45%, transparent);
+}
+.button:active { transform: translateY(0) }
+.button svg.i { transition: transform .25s cubic-bezier(.2, .7, .2, 1) }
+.button:hover svg.i { transform: translate(2px, -2px) }
+.button.primary { background: var(--cobalt); border-color: var(--cobalt); color: var(--on-cobalt) }
+.button.primary:hover { background: color-mix(in srgb, var(--cobalt) 88%, var(--ink)); box-shadow: 0 10px 22px -10px var(--cobalt) }
+
+/* Nav */
+.navbar {
+  position: sticky; top: 0; z-index: 20; border-bottom: 1px solid var(--rule);
+  background: color-mix(in srgb, var(--paper) 90%, transparent);
+  backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px);
+}
+.nav { display: flex; align-items: center; gap: 24px; max-width: 1160px; margin: 0 auto; padding: 10px max(4vw, 20px) }
+.logo { font-weight: 800; font-size: 18px; font-variation-settings: var(--wide) }
+.links { position: relative; display: flex; gap: 4px; margin-left: auto }
+.links a { position: relative; z-index: 1; padding: 8px 14px; color: var(--steel); font-size: 15px; border-radius: 999px; transition: color .25s }
+.links a:hover, .links a.active { color: var(--ink) }
+/* Highlight behind the current section's link; slides between links */
+.links-pill {
+  position: absolute; top: 0; bottom: 0; left: 0; border-radius: 999px; pointer-events: none;
+  background: color-mix(in srgb, var(--ink) 8%, transparent);
+  transition: transform .45s cubic-bezier(.2, .8, .2, 1), width .45s cubic-bezier(.2, .8, .2, 1), opacity .25s;
+}
+.right { display: flex; gap: 8px; align-items: center }
+.icon {
+  width: 44px; height: 44px; border: 0; border-radius: 6px; background: transparent; color: var(--ink);
+  display: grid; place-items: center; cursor: pointer;
+  transition: transform .25s cubic-bezier(.2, .7, .2, 1), box-shadow .25s, background .2s;
+}
+/* Hover: same lift as the buttons and footer icons */
+.icon:hover {
+  background: var(--surface); transform: translateY(-2px);
+  box-shadow: 0 10px 22px -12px color-mix(in srgb, var(--ink) 45%, transparent);
+}
+.icon:active { transform: translateY(0) }
+
+/* Hero: the one loud element on the page */
+.hero {
+  display: grid; grid-template-columns: minmax(0, 1fr) 300px; gap: clamp(32px, 5vw, 64px); align-items: center;
+  padding: clamp(56px, 10vw, 128px) 0 clamp(56px, 8vw, 96px);
+  animation: arrive .7s cubic-bezier(.2, .7, .2, 1) both;
+}
+@keyframes arrive { from { opacity: 0; transform: translateY(12px) } }
+/* Name: very large and light, like the reference; the role line and intro sit under it */
+.hero h1 { font-size: clamp(56px, 8.5vw, 112px); font-weight: 400; line-height: .98; letter-spacing: -.035em; font-variation-settings: "wdth" 100 }
+.hero-sub { font-size: clamp(22px, 2.4vw, 32px); line-height: 1.3; font-weight: 500; letter-spacing: -.01em; max-width: 30ch; margin-top: 24px; text-wrap: balance }
+.hero-lead { color: var(--steel); font-size: 18px; line-height: 1.7; max-width: 60ch; margin-top: 20px }
+.hero-actions { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 32px }
+/* Photo card (kept from the first design): tilted card, a second card behind it, two floating labels */
+.stack { position: relative; justify-self: center; width: min(100%, 300px); aspect-ratio: .82 }
+.stack-back, .stack-card, .stack-chip {
+  background: var(--card); border: 1px solid var(--card-edge); box-shadow: var(--card-shadow);
+  backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
+}
+.stack-back { position: absolute; inset: 0; border-radius: 24px; transform: rotate(4deg) translate(14px, 10px) }
+.stack-card { position: absolute; inset: 0; border-radius: 24px; padding: 14px 14px 0; transform: rotate(-2deg); display: flex; flex-direction: column }
+.stack-photo { position: relative; flex: 1; border-radius: 16px; overflow: hidden; background: var(--tile); display: grid; place-items: center }
+/* Hover: the photo zooms in slightly inside its frame */
+.stack-photo img { transition: transform .6s cubic-bezier(.2, .7, .2, 1) }
+.stack:hover .stack-photo img { transform: scale(1.06) }
+.stack-initial { font-size: 96px; font-weight: 800; color: var(--steel); font-variation-settings: var(--wide) }
+.stack-cap { display: flex; justify-content: space-between; padding: 14px 8px; font-size: 15px }
+.stack-cap b { font-weight: 700 }
+.stack-cap span { color: var(--steel) }
+.stack-chip {
+  position: absolute; display: flex; gap: 8px; align-items: center; padding: 10px 16px; border-radius: 14px;
+  font-size: 15px; font-weight: 600; white-space: nowrap;
+}
+.stack-chip svg.i { color: var(--cobalt); width: 18px; height: 18px }
+.stack-chip.a { top: -4%; left: -14%; transform: rotate(-4deg) }
+.stack-chip.b { bottom: 11%; right: -12%; transform: rotate(3deg) }
+
+/* Sections */
+section { padding: clamp(56px, 8vw, 96px) 0; border-top: 1px solid var(--rule) }
+.shead { display: flex; justify-content: space-between; align-items: baseline; gap: 12px 32px; flex-wrap: wrap; margin-bottom: 40px }
+.shead h2 { font-size: clamp(28px, 3.4vw, 40px); line-height: 1.1 }
+.shead p { color: var(--steel); max-width: 48ch }
+
+/* About: "at a glance" panel beside a statement, a paragraph and three focus cards */
+.about { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); gap: clamp(32px, 5vw, 64px); align-items: start }
+.glance { padding: 24px; border-radius: 20px; background: color-mix(in srgb, var(--ink) 4%, var(--paper)); border: 1px solid var(--rule) }
+.glance-title { display: flex; align-items: center; gap: 8px; color: var(--cobalt); font-weight: 600; font-size: 15px; margin-bottom: 16px }
+.glance ul { list-style: none; padding: 0; display: grid; gap: 10px }
+.glance-row { display: flex; gap: 14px; align-items: flex-start; padding: 14px 16px; background: var(--surface); border: 1px solid var(--rule); border-radius: 12px }
+.glance-icon { width: 36px; height: 36px; flex: none; border-radius: 10px; display: grid; place-items: center; background: color-mix(in srgb, var(--cobalt) 10%, transparent); color: var(--cobalt) }
+.glance-label { display: block; color: var(--steel); font-size: 13px }
+.glance-value { display: block; font-weight: 600; font-size: 15px; line-height: 1.4; margin-top: 2px }
+.about-main h2 { font-size: clamp(28px, 3.2vw, 44px); line-height: 1.15; font-weight: 500; font-variation-settings: "wdth" 100; letter-spacing: -.02em; max-width: 22ch }
+.about-text { color: var(--steel); font-size: 18px; line-height: 1.75; max-width: 64ch; margin-top: 24px }
+.focus-grid { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin-top: 36px }
+.focus-card { padding: 20px; background: var(--surface); border: 1px solid var(--rule); border-radius: 14px; transition: border-color .2s, transform .2s cubic-bezier(.2, .7, .2, 1) }
+.focus-card:hover { border-color: var(--cobalt); transform: translateY(-2px) }
+.focus-icon { width: 40px; height: 40px; border-radius: 10px; display: grid; place-items: center; background: color-mix(in srgb, var(--cobalt) 10%, transparent); color: var(--cobalt) }
+.focus-card h3 { font-size: 18px; font-weight: 700; margin-top: 16px }
+.focus-card p { color: var(--steel); font-size: 15px; line-height: 1.6; margin-top: 8px }
+
+/* Projects: screenshot-led rows, alternating sides */
+.projects { display: grid; gap: clamp(56px, 8vw, 96px) }
+.project { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: clamp(28px, 4vw, 56px); align-items: start }
+.project:nth-child(even) { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr) }
+.project:nth-child(even) .shot { order: 2 }
+/* The screenshot stays in view while the longer text column scrolls past it */
+.shot { margin: 0; position: sticky; top: 96px }
+.shot-frame {
+  position: relative; aspect-ratio: 16 / 10; border: 1px solid var(--rule); border-radius: 8px;
+  overflow: hidden; background: var(--surface);
+}
+/* Hover: the screenshot zooms in slightly inside its frame, like the profile photo */
+.shot-frame img { transition: transform .6s cubic-bezier(.2, .7, .2, 1); transform-origin: top left }
+.shot-frame:hover img { transform: scale(1.06) }
+.shot figcaption { color: var(--steel); font-size: 14px; margin-top: 12px }
+.project-kind { color: var(--steel); font-size: 15px; margin-bottom: 6px }
+.project-body h3 { font-size: clamp(24px, 2.4vw, 30px); line-height: 1.15; font-variation-settings: var(--wide); letter-spacing: -.015em }
+.project-desc { color: var(--steel); margin-top: 12px }
+.tags { display: flex; flex-wrap: wrap; gap: 6px; list-style: none; padding: 0; margin-top: 20px }
+.tags li {
+  border: 1px solid var(--rule); border-radius: 4px; padding: 2px 8px; font-size: 14px; color: var(--ink); background: var(--surface);
+  cursor: default; transition: transform .2s cubic-bezier(.2, .7, .2, 1), border-color .2s, color .2s, background .2s;
+}
+/* Hover: the tag lifts slightly and picks up the cobalt accent */
+.tags li:hover {
+  transform: translateY(-2px); border-color: var(--cobalt); color: var(--cobalt);
+  background: color-mix(in srgb, var(--cobalt) 8%, var(--surface));
+}
+.project-links { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 24px }
+.project-details { margin-top: 28px; padding: 20px 0 0 18px; border-top: 1px solid var(--rule); color: var(--steel); font-size: 16px }
+.project-details li { margin-bottom: 8px; padding-left: 2px }
+.project-details li::marker { color: var(--cobalt) }
+
+/* Built-in mock previews (used only by projects without a screenshot) */
+.mbody { padding: 16px; font-size: 13px; height: 100% }
+.fields { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin-bottom: 12px }
+.fields div { border: 1px solid var(--rule); border-radius: 6px; padding: 6px 9px }
+.fields small { display: block; color: var(--steel); font-size: 11px }
+.rate { display: grid; grid-template-columns: 4.5em minmax(0, 1fr) auto; gap: 10px; align-items: center; padding: 7px 0 }
+.track { height: 8px; border-radius: 4px; background: var(--rule); overflow: hidden }
+.fill { height: 100%; border-radius: 4px; background: color-mix(in srgb, var(--cobalt) 45%, transparent) }
+.best .fill { background: var(--cobalt) }
+.rate b { font-weight: 600; white-space: nowrap; font-variant-numeric: tabular-nums }
+.best b { color: var(--cobalt) }
+.agent { display: flex; flex-direction: column; gap: 8px }
+.msg { padding: 8px 12px; border-radius: 8px; max-width: 85% }
+.msg.u { align-self: flex-end; background: var(--cobalt); color: var(--on-cobalt) }
+.msg.t { background: var(--paper); color: var(--cobalt) }
+.msg.a { border: 1px solid var(--rule) }
+
+/* Experience */
+.job { display: grid; grid-template-columns: 48px minmax(0, 1fr); gap: 24px; max-width: 880px }
+.logoBox {
+  width: 48px; height: 48px; border-radius: 8px; display: grid; place-items: center;
+  background: var(--surface); border: 1px solid var(--rule); color: var(--cobalt); font-weight: 800;
+}
+.logoBox.img { background: var(--tile) }
+.logoBox img { width: 30px; height: 30px; display: block; object-fit: contain }
+.job-head { display: flex; justify-content: space-between; align-items: baseline; gap: 4px 16px; flex-wrap: wrap }
+.job-head h3, .school h3 { font-size: 21px; line-height: 1.25 }
+.date { color: var(--steel); font-size: 15px; white-space: nowrap; font-variant-numeric: tabular-nums }
+.co { color: var(--ink); margin-top: 2px }
+.job-summary { color: var(--steel); margin-top: 14px }
+.job ul { margin-top: 12px; padding-left: 18px; color: var(--steel) }
+.job li { margin-bottom: 8px }
+.job li::marker { color: var(--cobalt) }
+
+/* Certifications: tabs per issuer, then a card per certificate */
+.cert-grid { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px }
+.cert-card {
+  display: flex; flex-direction: column; padding: 20px; background: var(--surface);
+  border: 1px solid var(--rule); border-radius: 12px;
+  transition: border-color .2s, transform .2s cubic-bezier(.2, .7, .2, 1);
+}
+.cert-card:hover { border-color: var(--cobalt); transform: translateY(-2px) }
+.cert-card-top { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 16px }
+.certlogo { width: 40px; height: 40px; flex: none; border-radius: 10px; display: grid; place-items: center; background: var(--tile); border: 1px solid var(--rule) }
+.certlogo.dark { background: #1f2430; border-color: #1f2430 }
+.certlogo img { width: 24px; height: 24px; display: block; transition: transform .25s cubic-bezier(.2, .7, .2, 1) }
+/* Hover on a cert card: its logo grows slightly, like the skill tiles */
+.cert-card:hover .certlogo img { transform: scale(1.15) }
+.cert-status { color: var(--steel); font-size: 14px; text-align: right }
+.cert-status.done { color: var(--delivered) }
+.cert-card h3 { font-size: 17px; font-weight: 700; line-height: 1.35 }
+.cert-card p { color: var(--steel); font-size: 15px; margin-top: 6px }
+.cert-cred {
+  display: inline-flex; align-items: center; gap: 6px; margin-top: auto; padding-top: 16px; align-self: flex-start;
+  color: var(--cobalt); font-size: 15px; font-weight: 600; min-height: 44px;
+}
+.cert-cred:hover { text-decoration: underline; text-underline-offset: 3px }
+
+/* Education */
+/* Stacked rows, same shape as Experience: logo tile, then name, date, programme and notes */
+.schools { display: grid; gap: 0; max-width: 880px }
+.school { display: grid; grid-template-columns: 48px minmax(0, 1fr); gap: 24px; padding: 28px 0; border-top: 1px solid var(--rule) }
+.school:first-child { padding-top: 0; border-top: 0 }
+.school:last-child { padding-bottom: 0 }
+.school .logoBox img { width: 36px; height: 36px }
+.logoBox.text { font-size: 11px; letter-spacing: .02em; color: var(--ink); background: var(--tile) }
+.program { margin-top: 6px }
+.school-note { color: var(--steel); margin-top: 4px; font-size: 16px }
+
+/* Tabs (Skills and Certifications) */
+.tab-list { display: flex; flex-wrap: wrap; gap: 8px }
+.tab {
+  display: inline-flex; align-items: center; gap: 8px;
+  min-height: 44px; padding: 0 18px; border: 1px solid var(--rule); border-radius: 999px;
+  background: var(--surface); color: var(--steel); font: 600 15px/1 var(--font); cursor: pointer;
+  transition: background .2s, color .2s, border-color .2s;
+}
+.tab:hover { color: var(--ink); border-color: var(--ink) }
+.tab[aria-selected="true"] { background: var(--ink); border-color: var(--ink); color: var(--paper) }
+.tab-logo { width: 22px; height: 22px; border-radius: 6px; display: grid; place-items: center; background: var(--tile) }
+.tab-logo.dark { background: #1f2430 }
+.tab-logo img { width: 14px; height: 14px; display: block }
+
+/* Skills: a grid of logo tiles */
+.tab-panel { animation: panel-in .3s cubic-bezier(.2, .7, .2, 1) both }
+@keyframes panel-in { from { opacity: 0; transform: translateY(6px) } }
+.tab-blurb { color: var(--steel); margin: 20px 0 24px; max-width: 60ch }
+.skill-grid { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px }
+.skill-tile {
+  display: flex; align-items: center; gap: 14px; padding: 14px 16px; min-height: 72px;
+  background: var(--surface); border: 1px solid var(--rule); border-radius: 12px; font-weight: 600; font-size: 16px;
+  transition: border-color .2s, transform .2s cubic-bezier(.2, .7, .2, 1);
+}
+.skill-tile:hover { border-color: var(--cobalt); transform: translateY(-2px) }
+.skill-logo {
+  width: 40px; height: 40px; flex: none; border-radius: 10px; display: grid; place-items: center;
+  background: var(--tile); border: 1px solid var(--rule); color: var(--ink); font-weight: 800;
+  transition: transform .2s cubic-bezier(.2, .7, .2, 1);
+}
+.skill-tile:hover .skill-logo { transform: scale(1.08) }
+.skill-logo.dark { background: #1f2430; border-color: #1f2430 }
+.skill-logo img { width: 22px; height: 22px; display: block }
+:root[data-theme="dark"] .skill-logo { color: #0e1a33 }
+.skill-name { line-height: 1.3 }
+
+/* Contact */
+.contact { text-align: center; padding: clamp(24px, 4vw, 48px) 0 }
+.contact h2 { font-size: clamp(34px, 5vw, 56px); line-height: 1.05 }
+.contact > p { color: var(--steel); margin: 16px auto 32px; max-width: 60ch; text-wrap: balance }
+.contactlinks { display: flex; flex-direction: column; align-items: center; gap: 14px }
+.mail { display: inline-flex; gap: 12px; align-items: center; flex-wrap: wrap; justify-content: center }
+.mail code { font: 600 18px var(--font); color: var(--ink); overflow-wrap: anywhere }
+.mail a:hover code { color: var(--cobalt) }
+.mailbtn {
+  width: 44px; height: 44px; border-radius: 50%; display: grid; place-items: center;
+  background: var(--cobalt); color: var(--on-cobalt);
+  transition: transform .25s cubic-bezier(.2, .7, .2, 1), box-shadow .25s, background .2s;
+}
+.mailbtn:hover {
+  background: color-mix(in srgb, var(--cobalt) 88%, var(--ink));
+  transform: translateY(-2px); box-shadow: 0 10px 22px -10px var(--cobalt);
+}
+.mailbtn svg.i { width: 20px; height: 20px }
+.mailbtn.wa { background: #25d366; color: #fff }
+.mailbtn.wa:hover { background: #1fb257; box-shadow: 0 10px 22px -10px #25d366 }
+
+/* Footer */
+footer {
+  display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap;
+  padding: 28px 0 48px; border-top: 1px solid var(--rule); color: var(--steel); font-size: 15px;
+}
+.footlogo { font-weight: 800; color: var(--ink); font-variation-settings: var(--wide) }
+.social { display: flex; gap: 4px }
+.social a {
+  width: 44px; height: 44px; border-radius: 6px; display: grid; place-items: center; color: var(--steel);
+  transition: transform .25s cubic-bezier(.2, .7, .2, 1), box-shadow .25s, color .2s, background .2s;
+}
+/* Hover: same lift as the buttons, with a soft shadow */
+.social a:hover {
+  color: var(--ink); background: var(--surface); transform: translateY(-2px);
+  box-shadow: 0 10px 22px -12px color-mix(in srgb, var(--ink) 45%, transparent);
+}
+.social a:active { transform: translateY(0) }
+.social svg.i { width: 20px; height: 20px }
+
+@media (max-width: 900px) {
+  .links { display: none }
+  .right { margin-left: auto }
+  .project, .project:nth-child(even) { grid-template-columns: minmax(0, 1fr) }
+  .project:nth-child(even) .shot { order: 0 }
+  .shot { position: static }
+  .cert-grid { grid-template-columns: minmax(0, 1fr) }
+  .about { grid-template-columns: minmax(0, 1fr) }
+  .focus-grid { grid-template-columns: minmax(0, 1fr) }
+  .skill-grid { grid-template-columns: repeat(2, minmax(0, 1fr)) }
+}
+@media (max-width: 760px) {
+  .hero { grid-template-columns: minmax(0, 1fr); align-items: start }
+  .stack { width: min(100%, 300px); margin-top: 24px }
+  .stack-chip.a { left: -4% }
+  .stack-chip.b { right: -4% }
+  .hero-lead { font-size: 17px }
+  .school { grid-template-columns: minmax(0, 1fr); gap: 14px }
+  .skill-tile { padding: 12px; gap: 12px; font-size: 15px }
+  .job { grid-template-columns: minmax(0, 1fr); gap: 16px }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto }
+  *, *::before, *::after { animation: none !important; transition: none !important }
+}
