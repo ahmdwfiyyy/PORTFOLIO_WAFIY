@@ -102,7 +102,7 @@ export const profile: Profile = {
   linkedin: "https://www.linkedin.com/in/ahmadwafiykholed/",
   email: "ahmadwafa041025@gmail.com",
   phone: "+60 13-542 6640",
-  availability: "Open to web developer and AI engineer roles from 1 November 2027.",
+  availability: "Open to web developer and AI engineer roles from 1 February 2027.",
   photo: "/me.webp",
   heroTags: ["Web development", "AI agents"],
 };
@@ -120,7 +120,7 @@ export type About = {
 export const about: About = {
   heading: "I build software for the people who run the work, not just the people who see it.",
   paragraph:
-    "I'm a Computer Science (Multimedia Computing) student at UiTM, on the Dean's List. During my internship at Carsem I built two tools for its shipping and purchasing teams: a portal that compares courier rates from DHL, FedEx and UPS, and a tracker that follows every purchase order from issue to delivery. Now I'm learning to build LLM agents that plan and call tools, and I'm looking for a web or AI engineering role from November 2027.",
+    "I'm a Computer Science (Multimedia Computing) student at UiTM, on the Dean's List. During my internship at Carsem I built two tools for its shipping and purchasing teams: a portal that compares courier rates from DHL, FedEx and UPS, and a tracker that follows every purchase order from issue to delivery. Now I'm learning to build LLM agents that plan and call tools, and I'm looking for a web or AI engineering role from February 2027.",
   glance: [
     { icon: "pin", label: "Based in", value: "Malaysia" },
     { icon: "cap", label: "Degree", value: "UiTM, BSc (Hons.) Computer Science, Multimedia Computing" },
